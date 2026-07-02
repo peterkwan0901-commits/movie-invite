@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Access Granted ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#00ff88;
+    font-family:Consolas, monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+.terminal{
+    width:90%;
+    max-width:700px;
+    background:rgba(17,17,17,.9);
+    border:2px solid #00ff88;
+    border-radius:15px;
+    box-shadow:0 0 25px #00ff88;
+    padding:30px;
+}
+
+#terminal{
+    white-space:pre-wrap;
+    line-height:1.8;
+    min-height:250px;
+    font-size:18px;
+}
+
+.cursor{
+    animation:blink .8s infinite;
+}
+
+.hidden{
+    display:none;
+}
+
+#card{
+    text-align:center;
+    animation:fade 1s ease;
+}
+
+h1{
+    color:#00ff88;
+    margin-bottom:20px;
+}
+
+p{
+    margin:15px 0;
+    font-size:20px;
+}
+
+button{
+    margin-top:20px;
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    background:#00ff88;
+    color:#000;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:white;
+}
+
+#popup{
+    position:fixed;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.8);
+}
+
+.popup-box{
+    background:#111;
+    border:2px solid #00ff88;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    color:white;
+    box-shadow:0 0 30px #00ff88;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.heart{
+    position:fixed;
+    color:#ff4d6d;
+    font-size:25px;
+    animation:float 5s linear forwards;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh);
+opacity:0;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="terminal">
+
+<div id="terminal"></div>
+
+<div id="card" class="hidden">
+
+<h1>❤️ ACCESS GRANTED ❤️</h1>
+
+<p>Hello Ashley 😊</p>
+
+<p>
+Identity verified...
+<br><br>
+You have officially been selected as my
+<strong>Exclusive Movie Date ❤️</strong>
+</p>
+
+<p>
+🎬 <b>Movie:</b> Minios and Monster<br>
+📅 <b>Date:</b> Sunday, 5 July 2026<br>
+🕖 <b>Time:</b> 6:50 PM<br>
+📍 <b>Cinema:</b> Golden Village VivoCity
+</p>
+
+<p>
+🍿 Popcorn is compulsory.<br>
+❤️ Your smile is required.
+</p>
+
+<p>
+<b>Error 404:</b><br>
+Someone prettier than Ashley was not found.
+</p>
+
+<button onclick="acceptInvite()">
+ACCEPT INVITATION ❤️
+</button>
+
+</div>
+
+</div>
+
+<div id="popup">
+<div class="popup-box">
+<h2>❤️ Invitation Accepted ❤️</h2>
+<p>I can't wait to watch the movie with you! 🍿</p>
+<button onclick="closePopup()">See You Soon ❤️</button>
+</div>
+</div>
+
+<script>
+
+const lines=[
+"> Booting LoveOS v2.0...",
+"> Connecting to Ashley...",
+"> Identity Verified ✓",
+"> Searching for perfect movie partner...",
+"> Match Found ❤️",
+"> Reserving seats...",
+"> Ordering popcorn...",
+"> Preparing invitation...",
+"> ACCESS GRANTED"
+];
+
+const terminal=document.getElementById("terminal");
+
+let line=0;
+let char=0;
+
+function type(){
+
+if(line>=lines.length){
+
+setTimeout(()=>{
+terminal.style.display="none";
+document.getElementById("card").classList.remove("hidden");
+},600);
+
+return;
+}
+
+if(char<lines[line].length){
+
+terminal.innerHTML+=lines[line][char];
+char++;
+
+setTimeout(type,40);
+
+}else{
+
+terminal.innerHTML+="\n";
+line++;
+char=0;
+
+setTimeout(type,400);
+
+}
+
+}
+
+type();
+
+function acceptInvite(){
+
+document.getElementById("popup").style.display="flex";
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.bottom="-20px";
+heart.style.fontSize=(20+Math.random()*20)+"px";
+heart.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+}
+
+}
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+// Matrix Background
+
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const letters="01LOVEASHLEY";
+const fontSize=16;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,0.08)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff88";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+</script>
+
+</body>
+</html>
